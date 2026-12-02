@@ -81,7 +81,7 @@ Server rendering is safe: on the server `counter` and `autoCounter` return no-op
 
 ## Shopify
 
-Load the pinned classic script once from theme assets. Copy the `dist/browser/counter.global.js` to `assets/counter.global.js` from the matching published release (`@samline/counter@1.14.0`), then include it once in `layout/theme.liquid` before `</body>`:
+Load the pinned classic script once from theme assets. Copy the `dist/browser/counter.global.js` to `assets/counter.global.js` from the matching published release (`@samline/counter@1.14.1`), then include it once in `layout/theme.liquid` before `</body>`:
 
 ```liquid
 {{ 'counter.global.js' | asset_url | script_tag }}
@@ -103,11 +103,11 @@ See [Shopify's section events](https://shopify.dev/docs/storefronts/themes/best-
 
 ## WordPress
 
-Enqueue the pinned script from your theme or plugin, copied from the matching published release (`@samline/counter@1.14.0`), in the `wp_enqueue_scripts` hook. The `strategy` argument needs WordPress 6.3 or later.
+Enqueue the pinned script from your theme or plugin, copied from the matching published release (`@samline/counter@1.14.1`), in the `wp_enqueue_scripts` hook. The `strategy` argument needs WordPress 6.3 or later.
 
 ```php
 add_action('wp_enqueue_scripts', function () {
-  wp_enqueue_script('counter', plugins_url('assets/counter.global.js', __FILE__), [], '1.14.0', [
+  wp_enqueue_script('counter', plugins_url('assets/counter.global.js', __FILE__), [], '1.14.1', [
     'in_footer' => true,
     'strategy' => 'defer',
   ]);

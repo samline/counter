@@ -1,6 +1,6 @@
 {
   "name": "@samline/counter",
-  "version": "1.14.0",
+  "version": "1.14.1",
   "description": "Count numbers up (or down) as they scroll into view, with easing, decimals and Intl formatting, for vanilla JavaScript, any framework and plain HTML. The final value stays in the HTML.",
   "keywords": [
     "counter",
@@ -99,7 +99,7 @@
   "devDependencies": {
     "@playwright/test": "^1.65.0",
     "@samline/internal": "^1.0.0",
-    "@samline/is-visible": "^1.1.0",
+    "@samline/is-visible": "^1.1.2",
     "@types/node": "^24.13.5",
     "@vitest/coverage-v8": "^5.0.1",
     "axe-core": "^4.14.0",

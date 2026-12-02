@@ -2,6 +2,12 @@
 
 All notable changes to this package. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [semver](https://semver.org/).
 
+## [1.14.1] - 2026-12-02
+
+### Changed
+
+- Bundle `@samline/is-visible` 1.1.2 for visibility-triggered counters.
+
 ## [1.14.0] - 2026-11-19
 
 ### Fixed
