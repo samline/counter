@@ -30,9 +30,17 @@ const stats = [
   import { autoCounter } from '@samline/counter'
   import { preview } from '../../shared/lib/preview'
 
+  // The visitor scrolls the box; a try does it for them.
+  const scrollBox = (root: HTMLElement, selector: string) => {
+    const box = root.querySelector<HTMLElement>(selector)!
+    box.scrollTo({ top: box.scrollHeight })
+  }
+
   preview('stats', root => {
     const box = root.querySelector<HTMLElement>('[data-preview="stats"]')!
     return autoCounter({ scope: box, root: box })
+  }, {
+    'Scrolled down': root => scrollBox(root, '[data-preview="stats"]'),
   })
 </script>
 

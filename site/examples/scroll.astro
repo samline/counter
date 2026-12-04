@@ -56,8 +56,15 @@ import './_shared.css'
   import { autoCounter } from '@samline/counter'
   import { preview } from '../../shared/lib/preview'
 
+  // The visitor scrolls the box; a try does it for them.
+  const scrollBox = (root: HTMLElement, selector: string) => {
+    const box = root.querySelector<HTMLElement>(selector)!
+    box.scrollTo({ top: box.scrollHeight })
+  }
+
   preview('scroll', root =>
     // The box scrolls, not the page.
-    autoCounter({ scope: root, root: root.querySelector<HTMLElement>('.story') })
+    autoCounter({ scope: root, root: root.querySelector<HTMLElement>('.story') }),
+    { 'Scrolled down': root => scrollBox(root, '.story') }
   )
 </script>

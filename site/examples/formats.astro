@@ -15,7 +15,7 @@ import './_shared.css'
       <div><dt>format: compact, suffix kept</dt><dd><span data-compact>8000 visits</span></dd></div>
       <div><dt>format: currency + grouping: true</dt><dd><span data-usd>8000</span></dd></div>
     </dl>
-    <button type="button" class="again" data-again>Count again</button>
+    <button type="button" data-again data-try>Count again</button>
   </div>
 </div>
 
@@ -45,15 +45,6 @@ import './_shared.css'
     font-size: 1.5rem;
     font-weight: 600;
     font-variant-numeric: tabular-nums;
-  }
-  .again {
-    padding: 0.375rem 0.875rem;
-    border: 0.0625rem solid var(--color-border);
-    border-radius: var(--radius-control);
-    background: transparent;
-    color: var(--color-text);
-    font: inherit;
-    cursor: pointer;
   }
 </style>
 

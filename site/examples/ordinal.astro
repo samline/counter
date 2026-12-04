@@ -12,9 +12,7 @@ import './_shared.css'
         <span data-counter="5" data-counter-from="1" data-counter-ordinal="other=.ª">5.ª</span> temporada
       </li>
     </ul>
-    <p class="actions">
-      <button type="button" class="action" data-again>Count again</button>
-    </p>
+    <button type="button" data-again data-try>Count again</button>
   </div>
 </div>
 
@@ -34,19 +32,6 @@ import './_shared.css'
   .ranks span {
     font-weight: 700;
     font-variant-numeric: tabular-nums;
-  }
-  .actions {
-    margin: 0;
-  }
-  .action {
-    padding: 0.375rem 0.875rem;
-    border: 0.0625rem solid var(--color-border);
-    border-radius: var(--radius-control);
-    background: transparent;
-    color: var(--color-text);
-    font: inherit;
-    font-size: 0.875rem;
-    cursor: pointer;
   }
 </style>
 

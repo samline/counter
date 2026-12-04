@@ -1,5 +1,7 @@
 ---
-// Home preview: statistics that count when shown, with a replay button.
+// Home preview: statistics that count when shown, with the shared Try it bar.
+import Button from '../shared/components/Button.astro'
+import TryBar from '../shared/components/TryBar.astro'
 const stats = [
   { value: '12480', text: '12,480', label: 'Downloads', prefix: '', suffix: '' },
   { value: '98.6', text: '98.6', label: 'Uptime', prefix: '', suffix: '%' },
@@ -30,10 +32,10 @@ const stats = [
         <option value="linear">linear</option>
       </select>
     </label>
-    <button type="button" data-replay>
-      Count again
-    </button>
   </div>
+  <TryBar reset={{ 'data-reset': true }}>
+    <Button variant="secondary" data-replay>Count again</Button>
+  </TryBar>
 </counter-demo>
 
 <script>
@@ -48,6 +50,10 @@ const stats = [
       stop = counter(numbers, { duration: 1800, easing: easing.value as EasingName })
     }
     root.querySelector('[data-replay]')!.addEventListener('click', start)
+    root.querySelector('[data-reset]')!.addEventListener('click', () => {
+      easing.value = 'ease-out'
+      start()
+    })
     easing.addEventListener('change', start)
     start()
   }
@@ -96,20 +102,15 @@ const stats = [
     font-size: 0.875rem;
     color: var(--palette-specimen-text);
   }
-  select,
-  button {
-    padding: 0.375rem 0.75rem;
-    border: 0.0625rem solid var(--color-border);
-    border-radius: var(--radius-control);
-    background: var(--color-bg-soft);
+  select {
+    padding: 0.5rem 1.4rem;
+    border: 0.0625rem solid var(--palette-button-border);
+    border-radius: 0.875rem;
+    background: var(--palette-button-surface);
     color: var(--color-text);
     font: inherit;
     font-size: 0.875rem;
-  }
-  button {
-    cursor: pointer;
-  }
-  button:hover {
-    border-color: var(--color-accent);
+    min-height: 3.125rem;
+    font-weight: 500;
   }
 </style>
