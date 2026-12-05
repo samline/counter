@@ -6,7 +6,7 @@ export default [
     tab: 'Stats band',
     title: 'Count a stats band when it scrolls in',
     description:
-      'The HTML holds the final values, so they read correctly without JavaScript. Each number counts once, when half of it is visible, with the decimals of its target.',
+      'Scroll the box: each number counts once, when half of it is visible, with the decimals of its target. The HTML holds the final values, so they read correctly without JavaScript.',
     files: {
       html: `<div id="page" tabindex="0" role="region" aria-label="Scrollable page">
   <p class="spacer">Scroll down</p>
@@ -57,7 +57,7 @@ counter('.plain')`,
     tab: 'Formats',
     title: 'Grouping, decimals and the text around the number',
     description:
-      'By default a number counts the way the HTML writes it: 8000 stays 8000 and 8,000 stays 8,000. data-counter-grouping="true" adds the separators of the language, decimals fixes the decimals, and text around the number stays unless a currency, percent or unit style adds its own.',
+      'Press Count again to replay the numbers. By default a number counts the way the HTML writes it: 8000 stays 8000 and 8,000 stays 8,000. data-counter-grouping="true" adds the separators of the language, decimals fixes the decimals, and text around the number stays unless a currency, percent or unit style adds its own.',
     files: {
       html: `<div class="formats">
   <dl lang="en">
@@ -101,7 +101,7 @@ document.querySelector('#again').addEventListener('click', () =>
     tab: 'Big integers',
     title: 'Integers past 2^53 that end on every digit',
     description:
-      'JavaScript numbers keep 15 to 17 digits, so a number like 18,446,744,073,709,551,615 would end as ...552,000. Final values past 2^53, from the attribute or the text, are kept as BigInt and written with Intl.NumberFormat, so the count ends on the exact digits, in any script.',
+      'Press Count again to replay the numbers. JavaScript numbers keep 15 to 17 digits, so a number like 18,446,744,073,709,551,615 would end as ...552,000. Final values past 2^53, from the attribute or the text, are kept as BigInt and written with Intl.NumberFormat, so the count ends on the exact digits, in any script.',
     files: {
       html: `<dl class="big" lang="en">
   <div><dt>The largest 64-bit number</dt><dd><span data-counter>18,446,744,073,709,551,615</span></dd></div>
@@ -132,7 +132,7 @@ document.querySelector('#again').addEventListener('click', () =>
     tab: 'Named formats',
     title: 'Currencies, compact numbers and your own formats from HTML',
     description:
-      'data-counter-format takes words for Intl.NumberFormat, so plain HTML can count compact numbers, percentages, currencies and units. A format you name with defineFormat works the same way, here for file sizes.',
+      'Press Count again to replay the numbers. data-counter-format takes words for Intl.NumberFormat, so plain HTML can count compact numbers, percentages, currencies and units. A format you name with defineFormat works the same way, here for file sizes.',
     files: {
       html: `<dl class="named" lang="en">
   <div><dt>Downloads</dt><dd><span data-counter="1500000" data-counter-format="compact">1.5M</span></dd></div>
@@ -187,7 +187,7 @@ document.querySelector('#again').addEventListener('click', () =>
     tab: 'Ordinals',
     title: 'Ordinals that stay right while they count',
     description:
-      'A suffix of English or French that matches the final value is recognized, so the rank climbs from 340th to 21st through 22nd and 23rd, never 22st, and 2e counts from 1er. Other languages set their suffixes with data-counter-ordinal, by plural category.',
+      'Press Count again to replay the ranks. A suffix of English or French that matches the final value is recognized, so the rank climbs from 340th to 21st through 22nd and 23rd, never 22st, and 2e counts from 1er. Other languages set their suffixes with data-counter-ordinal, by plural category.',
     files: {
       html: `<ul class="ranks">
   <li lang="en">Ranked <span data-counter data-counter-from="340">21st</span> of 340 teams</li>
@@ -218,7 +218,7 @@ document.querySelector('#again').addEventListener('click', () =>
     tab: 'Scroll-linked',
     title: 'Numbers that follow the scroll',
     description:
-      'With data-counter-start="scroll" the value follows the scroll position instead of time: it starts when the number enters at the bottom and lands when it reaches the middle, and goes back when you scroll back. It works with rolling digits and with --counter-progress for a bar.',
+      'Scroll the box up and down: the numbers follow. With data-counter-start="scroll" the value follows the scroll position instead of time: it starts when the number enters at the bottom and lands when it reaches the middle, and goes back when you scroll back. It works with rolling digits and with --counter-progress for a bar.',
     files: {
       html: `<div id="story" lang="en" tabindex="0" role="region" aria-label="Scrollable story">
   <p class="spacer">Scroll down slowly, then back up</p>
@@ -250,7 +250,7 @@ autoCounter({ root: document.querySelector('#story') })`,
     tab: 'Rolling digits',
     title: 'Digits that roll like an odometer',
     description:
-      'data-counter-roll turns each digit into a column that rolls to the value: the last digit spins fastest, and every column shows the real digit of its place. Prefixes, separators, decimals and Arabic-Indic digits stay in place, and the count ends on the original text. Here the score also keeps its width with data-counter-steady.',
+      'Press Add 75 or Take 40 to roll the score, or Count again to replay. data-counter-roll turns each digit into a column that rolls to the value: the last digit spins fastest, and every column shows the real digit of its place. Prefixes, separators, decimals and Arabic-Indic digits stay in place, and the count ends on the original text. Here the score also keeps its width with data-counter-steady.',
     files: {
       html: `<div class="roll" lang="en">
   <dl class="board">
@@ -302,7 +302,7 @@ document.querySelector('#again').addEventListener('click', () =>
     tab: 'Scramble',
     title: 'Digits that settle like a code being cracked',
     description:
-      'data-counter-scramble shows the final text with random digits while it counts, and settles them from left to right. It keeps the prefix, separators and suffix, works with clocks, and ends on the original text. data-counter-steady holds the width, so nothing jumps when the random digits appear.',
+      'Press Decode again to replay the codes. data-counter-scramble shows the final text with random digits while it counts, and settles them from left to right. It keeps the prefix, separators and suffix, works with clocks, and ends on the original text. data-counter-steady holds the width, so nothing jumps when the random digits appear.',
     files: {
       html: `<dl class="codes" lang="en">
   <div><dt>Order</dt><dd><span data-counter="20481736" data-counter-grouping="false" data-counter-scramble data-counter-steady>#20481736</span></dd></div>
@@ -333,7 +333,7 @@ document.querySelector('#again').addEventListener('click', () =>
     tab: 'Steady layout',
     title: 'A still layout and digits in any script',
     description:
-      'data-counter-steady gives the digits equal widths and reserves the width of the final text, so the words after a growing number stay where they are. Numbers written in Arabic-Indic, Devanagari or other digits count in those digits, and format() writes any value the way the counter shows it.',
+      'Press Count again to replay the numbers. data-counter-steady gives the digits equal widths and reserves the width of the final text, so the words after a growing number stay where they are. Numbers written in Arabic-Indic, Devanagari or other digits count in those digits, and format() writes any value the way the counter shows it.',
     files: {
       html: `<div class="steady">
   <h3>Without steady: the words after the number move</h3>
@@ -378,7 +378,7 @@ document.querySelector('#again').addEventListener('click', () =>
     tab: 'Repeat',
     title: 'Count down, and again on every visit',
     description:
-      'data-counter-from larger than the target counts down. data-counter-repeat resets the number when it leaves and counts again when it comes back.',
+      'Scroll the box down and back up: the numbers count again on every visit. data-counter-from larger than the target counts down. data-counter-repeat resets the number when it leaves and counts again when it comes back.',
     files: {
       html: `<div id="page" tabindex="0" role="region" aria-label="Scrollable page">
   <p class="spacer">Scroll down, then back up</p>
@@ -399,7 +399,7 @@ autoCounter({ root: document.querySelector('#page') })`,
     tab: 'Clock and calendar',
     title: 'Clocks and dates that carry on their own',
     description:
-      'data-counter-as="time" counts seconds in the pattern of the text (23:59:59 or 90:00), so seconds carry into minutes and hours. data-counter-as="date" counts day by day up to the datetime, and months and years roll over on their own. data-counter-step shows whole steps, such as one week at a time. No JavaScript options.',
+      'Press Count again to restart the clocks. data-counter-as="time" counts seconds in the pattern of the text (23:59:59 or 90:00), so seconds carry into minutes and hours. data-counter-as="date" counts day by day up to the datetime, and months and years roll over on their own. data-counter-step shows whole steps, such as one week at a time. No JavaScript options.',
     files: {
       html: `<dl class="clocks" lang="en">
   <div><dt>A day</dt><dd><time data-counter data-counter-as="time" data-counter-duration="6000" data-counter-easing="linear">23:59:59</time></dd></div>
@@ -430,7 +430,7 @@ document.querySelector('#again').addEventListener('click', () =>
     tab: 'Motion',
     title: 'Easings, stagger and speed',
     description:
-      'Seven curves side by side, including ease-out-back and a CSS cubic-bezier. data-counter-stagger on a container starts its numbers one after another, and data-counter-speed counts a set amount per second, so 500 takes half a second and 4,000 takes four.',
+      'Press Count again to replay the curves. Seven curves side by side, including ease-out-back and a CSS cubic-bezier. data-counter-stagger on a container starts its numbers one after another, and data-counter-speed counts a set amount per second, so 500 takes half a second and 4,000 takes four.',
     files: {
       html: `<div class="motion" lang="en">
   <h3>Easing</h3>
@@ -485,7 +485,7 @@ document.querySelector('#again').addEventListener('click', () =>
     tab: 'Progress and CSS',
     title: 'Progress bars, meters and CSS that follow the count',
     description:
-      'data-counter-output writes the value to a progress, meter or input as it counts. data-counter-css-vars sets --counter-value and --counter-progress, from 0 to 1, on the number or on its closest match, so a ring or a bar follows it with CSS alone.',
+      'Press Count again to replay the bars. data-counter-output writes the value to a progress, meter or input as it counts. data-counter-css-vars sets --counter-value and --counter-progress, from 0 to 1, on the number or on its closest match, so a ring or a bar follows it with CSS alone.',
     files: {
       html: `<div class="meters" lang="en">
   <section>
@@ -542,7 +542,7 @@ document.querySelector('#again').addEventListener('click', () =>
     tab: 'Live numbers',
     title: 'Numbers that change after they count',
     description:
-      'set() counts from the value on screen to a new one, increment() and decrement() add up quick clicks, and changing data-counter from your server or script counts to the new value on its own.',
+      'Choose Monthly or Yearly, or press Add an item or Remove an item in the cart, to see the numbers count to new values. set() counts from the value on screen to a new one, increment() and decrement() add up quick clicks, and changing data-counter from your server or script counts to the new value on its own.',
     files: {
       html: `<div class="live" lang="en">
   <section>
@@ -639,7 +639,7 @@ setInterval(() => {
     tab: 'Screen readers',
     title: 'The final value for screen readers, and announced changes',
     description:
-      'While a number counts, screen readers get its final value instead of the digits in between, and plain text again once it is done. data-counter-announce reads new values in a polite live region, here with a template. data-counter-reduced-motion="count" keeps counting when visitors reduce motion, for numbers whose change is the content.',
+      'Press Someone joins or Someone leaves to change the number and hear the announcement. While a number counts, screen readers get its final value instead of the digits in between, and plain text again once it is done. data-counter-announce reads new values in a polite live region, here with a template. data-counter-reduced-motion="count" keeps counting when visitors reduce motion, for numbers whose change is the content.',
     files: {
       html: `<div class="a11y" lang="en">
   <p class="stat"><span id="customers" data-counter="12480">12,480</span> customers</p>
@@ -712,7 +712,7 @@ document.querySelector('#again').addEventListener('click', () => getCounter(cust
     tab: 'Controls',
     title: 'Start, pause and finish a simulated clock',
     description:
-      'start: manual waits for start(). The controller pauses, resumes, resets and finishes, and its events report the state. as: "time" counts seconds in the pattern of the text, so they carry into minutes and hours.',
+      'Press Start, then Pause, Resume or Finish; Reset starts over. start: manual waits for start(). The controller pauses, resumes, resets and finishes, and its events report the state. as: "time" counts seconds in the pattern of the text, so they carry into minutes and hours.',
     files: {
       html: `<div class="clock">
   <time id="clock" class="big">23:59:59</time>
