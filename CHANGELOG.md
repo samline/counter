@@ -2,6 +2,12 @@
 
 All notable changes to this package. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [semver](https://semver.org/).
 
+## [Unreleased]
+
+### Fixed
+
+- Calling `getCounter(null)` or `getCounter(undefined)` on the server now returns `null`.
+
 ## [1.14.1] - 2026-12-02
 
 ### Changed

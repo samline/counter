@@ -58,4 +58,10 @@ for (const entry of targets.require) {
 for (const path of paths)
   if (/^dist\/browser\/.*\.global\.js$/.test(path))
     new vm.Script(await readFile(dist(path), 'utf8'), { filename: path })
+for (const id of ['@samline/counter', '@samline/counter/vanilla', '@samline/counter/lite']) {
+  for (const api of [await import(id), require(id)]) {
+    assert.equal(api.getCounter(null), null)
+    assert.equal(api.getCounter(undefined), null)
+  }
+}
 console.log(`Published package verified (${paths.size} files).`)

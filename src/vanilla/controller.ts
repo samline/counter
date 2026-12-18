@@ -446,7 +446,7 @@ interface Entry {
 }
 
 /** Which live controller owns an element. */
-const owners = new WeakMap<HTMLElement, CounterController>()
+const owners = new WeakMap<Element, CounterController>()
 
 const inert = (): CounterController => {
   const controller: CounterController = Object.assign(() => {}, {
@@ -471,7 +471,7 @@ const inert = (): CounterController => {
 
 /** The controller counting `element`, or `null`. */
 export const getCounter = (element: Element | null | undefined): CounterController | null =>
-  (element instanceof HTMLElement && owners.get(element)) || null
+  element ? (owners.get(element) ?? null) : null
 
 /** Build `counter()` from the kinds of values and the parts an entry includes. */
 export const createCounter =
