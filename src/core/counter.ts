@@ -321,7 +321,7 @@ export interface ClockShape {
   suffix: string
 }
 
-const CLOCK = /(\d+):(\d{1,2})(?::(\d{1,2}))?/
+const CLOCK = /(?<!\d)(\d+):(\d{1,2})(?::(\d{1,2}))?/
 
 /**
  * Read a clock written in `text`: `'23:59:59'` is 86399 seconds in hours,

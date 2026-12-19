@@ -6,6 +6,7 @@ All notable changes to this package. Format: [Keep a Changelog](https://keepacha
 
 ### Fixed
 
+- Avoid repeatedly scanning digits while searching for clock values.
 - Resolve CommonJS imports to CommonJS declarations in TypeScript node16 and node18 modes.
 - Calling `getCounter(null)` or `getCounter(undefined)` on the server now returns `null`.
 
