@@ -38,11 +38,13 @@ import './_shared.css'
 <style>
   .roll-example {
     display: grid;
+    min-width: 0;
+    grid-template-columns: minmax(0, 1fr);
     gap: 1rem;
   }
   .board {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
     gap: 1rem;
     margin: 0;
   }
@@ -52,6 +54,7 @@ import './_shared.css'
   }
   dd {
     margin: 0;
+    overflow-wrap: anywhere;
     font-size: 2rem;
     font-weight: 700;
   }
@@ -73,7 +76,9 @@ import './_shared.css'
     font: inherit;
     cursor: pointer;
     min-height: 3.125rem;
-    padding: 0.5rem 1.4rem;
+    padding: 0.5rem min(1.4rem, 8%);
+    max-width: 100%;
+    overflow-wrap: anywhere;
     border: 0.0625rem solid var(--palette-button-border);
     border-radius: 0.875rem;
     background: var(--palette-button-surface);

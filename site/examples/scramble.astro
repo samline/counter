@@ -38,11 +38,13 @@ import './_shared.css'
 <style>
   .scramble-example {
     display: grid;
+    min-width: 0;
+    grid-template-columns: minmax(0, 1fr);
     gap: 1rem;
   }
   .codes {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
     gap: 1rem;
     margin: 0;
   }
@@ -52,6 +54,7 @@ import './_shared.css'
   }
   dd {
     margin: 0;
+    overflow-wrap: anywhere;
     font-size: 2rem;
     font-weight: 700;
   }

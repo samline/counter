@@ -267,13 +267,13 @@ autoCounter({ root: document.querySelector('#story') })`,
   </p>
 </div>
 <button type="button" id="again">Count again</button>`,
-      css: `.roll { display: grid; gap: 1rem; }
-.board { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 1rem; margin: 0; }
+      css: `.roll { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+.board { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); gap: 1rem; margin: 0; }
 .board dt { font-size: 0.875rem; }
-.board dd { margin: 0; font-size: 2rem; font-weight: 700; }
+.board dd { margin: 0; overflow-wrap: anywhere; font-size: 2rem; font-weight: 700; }
 .score { margin: 0; font-size: 1.5rem; }
 .score span { font-weight: 700; }
-.actions { display: flex; gap: 0.5rem; margin: 0; }`,
+.actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0; }`,
       js: `// Start now, so getCounter finds each number's controller.
 Counter.auto()
 
@@ -310,9 +310,9 @@ document.querySelector('#again').addEventListener('click', () =>
   <div><dt>Flight time</dt><dd><time data-counter data-counter-as="time" data-counter-scramble data-counter-steady>02:45:30</time></dd></div>
 </dl>
 <button type="button" id="again">Decode again</button>`,
-      css: `.codes { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 1rem; margin: 0 0 1rem; }
+      css: `.codes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); gap: 1rem; margin: 0 0 1rem; }
 .codes dt { font-size: 0.875rem; }
-.codes dd { margin: 0; font-size: 2rem; font-weight: 700; }`,
+.codes dd { margin: 0; overflow-wrap: anywhere; font-size: 2rem; font-weight: 700; }`,
       js: `// Start now, so getCounter finds each number's controller.
 Counter.auto()
 
